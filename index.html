@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custos de Produção — Resumo Economia</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f4f8;
+            color: #1a202c;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 2rem 2.5rem;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p { font-size: 1.1rem; opacity: 0.85; margin-top: 0.4rem; }
+
+        .header .badge {
+            display: inline-block;
+            background: #ed8936;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-top: 0.8rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            background: white;
+            padding: 2rem 2.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        section:last-of-type { border-radius: 0 0 16px 16px; border-bottom: none; }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title .icon { font-size: 1.6rem; }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin: 1.5rem 0 0.8rem 0;
+            padding-left: 0.8rem;
+            border-left: 4px solid #ed8936;
+        }
+
+        p { margin-bottom: 1rem; color: #2d3748; }
+
+        /* ===== HIGHLIGHT BOX ===== */
+        .highlight-box {
+            background: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.2rem 0;
+        }
+
+        .highlight-box.warning { background: #fffaf0; border-left-color: #ed8936; }
+        .highlight-box.success { background: #f0fff4; border-left-color: #38a169; }
+        .highlight-box.danger { background: #fff5f5; border-left-color: #e53e3e; }
+
+        .highlight-box strong { display: block; font-size: 1rem; margin-bottom: 0.3rem; }
+
+        /* ===== TABLES ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead { background: #2d3748; color: white; }
+
+        thead th {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody td { padding: 0.8rem 1rem; border-bottom: 1px solid #edf2f7; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #f7fafc; }
+        tbody tr:nth-child(even) { background: #f7fafc; }
+        tbody tr:nth-child(even):hover { background: #edf2f7; }
+
+        /* ===== COMPARISON CARDS ===== */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        @media (max-width: 640px) { .comparison-grid { grid-template-columns: 1fr; } }
+
+        .card {
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+        }
+
+        .card.cp { background: #fff5f5; border-color: #fc8181; }
+        .card.lp { background: #f0fff4; border-color: #68d391; }
+
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; }
+        .card.cp h3 { color: #c53030; }
+        .card.lp h3 { color: #276749; }
+
+        .card ul { list-style: none; padding: 0; }
+        .card li {
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card li::before { content: "•"; font-weight: bold; }
+
+        /* ===== FORMULA BOX ===== */
+        .formula-box {
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 1.2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5rem; }
+            section { padding: 1.5rem; }
+        }
+
+        /* ===== TOGGLE DETAILS ===== */
+        details {
+            margin: 1rem 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        details summary {
+            padding: 0.8rem 1.2rem;
+            background: #f7fafc;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2d3748;
+            transition: background 0.2s;
+        }
+
+        details summary:hover { background: #edf2f7; }
+        details .details-content { padding: 1rem 1.2rem; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <h1>📊 Custos de Produção</h1>
+        <p>Resumo completo para prova de Economia</p>
+        <span class="badge">📅 Prova: 19/06/2026</span>
+    </div>
+
+    <!-- ===== SEÇÃO 1: CONCEITOS FUNDAMENTAIS ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">🎯</span> Conceitos Fundamentais
+        </div>
+
+        <p><strong>Custo de Oportunidade:</strong> valor da melhor alternativa sacrificada ao se escolher uma opção. É a base da tomada de decisão econômica.</p>
+
+        <div class="highlight-box warning">
+            <strong>⚠️ Fórmula chave</strong>
+            <p>Custo de Oportunidade = Retorno da Melhor Alternativa − Retorno da Opção Escolhida</p>
+        </div>
+
+        <p><strong>Custo Explícito vs. Implícito:</strong></p>
+        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+            <li><strong>Explícito:</strong> desembolso direto de dinheiro (salários, aluguel, matérias-primas).</li>
+            <li><strong>Implícito:</strong> custo de oportunidade de usar recursos próprios (tempo do empreendedor, capital próprio).</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>💡 Exemplo clássico</strong>
+            <p>Um empresário que larga um emprego de R$ 5.000/mês para abrir um negócio tem um custo implícito de R$ 5.000/mês (o salário que deixou de receber).</p>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 2: CUSTOS DE CURTO PRAZO ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">⏱️</span> Custos de Curto Prazo
+        </div>
+
+        <p>No curto prazo, <strong>pelo menos um fator de produção é fixo</strong> (ex: fábrica, máquinas).</p>
+
+        <div class="section-subtitle">Custo Fixo (CF)</div>
+        <p>Não varia com a quantidade produzida. Ex: aluguel, seguros, salários administrativos.</p>
+        <div class="formula-box">CF = constante</div>
+
+        <div class="section-subtitle">Custo Variável (CV)</div>
+        <p>Varia diretamente com a produção. Ex: matérias-primas, energia elétrica, mão de obra direta.</p>
+        <div class="formula-box">CV = f(Q) &nbsp;—&nbsp; cresce com a quantidade Q</div>
+
+        <div class="section-subtitle">Custo Total (CT)</div>
+        <p>Soma do custo fixo com o custo variável.</p>
+        <div class="formula-box">CT = CF + CV</div>
+
+        <div class="section-subtitle">Custo Médio (CMe)</div>
+        <p>Custo total por unidade produzida. Também chamado de <strong>custo unitário</strong>.</p>
+        <div class="formula-box">CMe = CT / Q</div>
+
+        <div class="section-subtitle">Custo Marginal (CMg)</div>
+        <p>Variação no custo total ao se produzir uma unidade adicional.</p>
+        <div class="formula-box">CMg = ΔCT / ΔQ</div>
+
+        <div class="highlight-box success">
+            <strong>✅ Relação importante</strong>
+            <p>Quando o CMg &lt; CMe, o CMe está <strong>caindo</strong>.<br>
+            Quando o CMg &gt; CMe, o CMe está <strong>subindo</strong>.<br>
+            O CMg cruza o CMe no seu <strong>ponto mínimo</strong>.</p>
+        </div>
+
+        <div class="section-subtitle">Custo Fixo Médio (CFMe) e Custo Variável Médio (CVMe)</div>
+        <div class="formula-box">CFMe = CF / Q &nbsp;&nbsp;|&nbsp;&nbsp; CVMe = CV / Q &nbsp;&nbsp;|&nbsp;&nbsp; CMe = CFMe + CVMe</div>
+        <p>O CFMe <strong>decresce</strong> com o aumento de Q (diluição dos custos fixos).<br>
+        O CVMe tipicamente tem formato em U (lei dos rendimentos decrescentes).</p>
+    </section>
+
+    <!-- ===== SEÇÃO 3: CUSTOS DE LONGO PRAZO ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">📈</span> Custos de Longo Prazo
+        </div>
+
+        <p>No longo prazo, <strong>todos os fatores são variáveis</strong>. Não há custo fixo.</p>
+
+        <div class="formula-box">CT<sub>LP</sub> = CV (tudo é variável)</div>
+
+        <div class="section-subtitle">Economias de Escala</div>
+        <p>Ocorrem quando o <strong>custo médio de longo prazo (CMe<sub>LP</sub>) diminui</strong> conforme a produção aumenta.</p>
+        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+            <li><strong>Economias de escala:</strong> CMe<sub>LP</sub> decrescente (↑ Q → ↓ CMe). Especialização, compras em volume.</li>
+            <li><strong>Deseconomias de escala:</strong> CMe<sub>LP</sub> crescente (↑ Q → ↑ CMe). Burocracia, problemas de coordenação.</li>
+            <li><strong>Rendimentos constantes de escala:</strong> CMe<sub>LP</sub> constante.</li>
+        </ul>
+
+        <div class="highlight-box warning">
+            <strong>📌 Curva de aprendizado</strong>
+            <p>Não confundir com economia de escala! A curva de aprendizado mostra redução de custos ao longo do <strong>tempo</strong> (pela experiência acumulada), não pelo tamanho da produção.</p>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 4: COMPARAÇÃO CP vs LP ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">⚖️</span> Comparação: Curto Prazo × Longo Prazo
+        </div>
+
+        <div class="comparison-grid">
+            <div class="card cp">
+                <h3>🔴 Curto Prazo</h3>
+                <ul>
+                    <li>Pelo menos 1 fator fixo</li>
+                    <li>CF &gt; 0</li>
+                    <li>Lei dos rendimentos decrescentes</li>
+                    <li>CMg cruza CMe no mínimo</li>
+                    <li>CFMe sempre decrescente</li>
+                </ul>
+            </div>
+            <div class="card lp">
+                <h3>🟢 Longo Prazo</h3>
+                <ul>
+                    <li>Todos os fatores variáveis</li>
+                    <li>CF = 0</li>
+                    <li>Economias / Deseconomias de escala</li>
+                    <li>CMe<sub>LP</sub> é envelope dos CMe<sub>CP</sub></li>
+                    <li>Decisões de capacidade instalada</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 5: RECEITAS ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">💰</span> Receitas
+        </div>
+
+        <div class="section-subtitle">Receita Total (RT)</div>
+        <div class="formula-box">RT = P × Q</div>
+        <p>Preço × Quantidade vendida.</p>
+
+        <div class="section-subtitle">Receita Média (RMe)</div>
+        <div class="formula-box">RMe = RT / Q = P</div>
+        <p>Em concorrência perfeita, RMe = P (preço é constante para a firma).</p>
+
+        <div class="section-subtitle">Receita Marginal (RMg)</div>
+        <div class="formula-box">RMg = ΔRT / ΔQ</div>
+        <p>Variação na receita total ao vender uma unidade adicional.</p>
+
+        <div class="highlight-box success">
+            <strong>✅ Regra de ouro da maximização do lucro</strong>
+            <p>A firma maximiza lucro quando: <strong>RMg = CMg</strong></p>
+            <p>Se RMg &gt; CMg → aumenta Q<br>
+            Se RMg &lt; CMg → reduz Q</p>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 6: LUCRO ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">🏆</span> Lucro
+        </div>
+
+        <div class="formula-box">Lucro (π) = RT − CT</div>
+
+        <div class="section-subtitle">Lucro Normal</div>
+        <p>É o <strong>custo de oportunidade do capital próprio</strong> do empresário. Quando π = 0 (lucro contábil igual ao custo de oportunidade), diz-se que a firma obtém <strong>lucro normal</strong> (está cobrindo todos os custos, inclusive os implícitos).</p>
+
+        <div class="section-subtitle">Lucro Econômico (Lucro Extraordinário)</div>
+        <p>Ocorre quando RT &gt; CT (incluindo custos implícitos). Atrai novas firmas para o mercado no longo prazo.</p>
+
+        <div class="section-subtitle">Prejuízo</div>
+        <p>Ocorre quando RT &lt; CT. No curto prazo, a firma continua operando se P &gt; CVMe (cobre os custos variáveis). Se P &lt; CVMe, a firma fecha (shutdown).</p>
+
+        <div class="highlight-box danger">
+            <strong>🚨 Ponto de Fechamento (Shutdown)</strong>
+            <p>No curto prazo: se P &lt; CVMe → a firma minimiza prejuízo parando a produção.<br>
+            No longo prazo: se P &lt; CMe → a firma sai do mercado.</p>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 7: ESTRUTURAS DE MERCADO ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">🏛️</span> Estruturas de Mercado
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Concorrência Perfeita</th>
+                        <th>Monopólio</th>
+                        <th>Oligopólio</th>
+                        <th>Concorrência Monopolística</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nº de firmas</strong></td>
+                        <td>Muitas</td>
+                        <td>Uma</td>
+                        <td>Poucas</td>
+                        <td>Muitas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Produto</strong></td>
+                        <td>Homogêneo</td>
+                        <td>Único (sem substitutos)</td>
+                        <td>Homogêneo ou diferenciado</td>
+                        <td>Diferenciado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Barreiras à entrada</strong></td>
+                        <td>Nenhuma</td>
+                        <td>Altas</td>
+                        <td>Altas</td>
+                        <td>Baixas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Controle sobre preço</strong></td>
+                        <td>Nenhum (price-taker)</td>
+                        <td>Total (price-maker)</td>
+                        <td>Significativo (interdependência)</td>
+                        <td>Algum (diferenciação)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lucro LP</strong></td>
+                        <td>Zero (lucro normal)</td>
+                        <td>Lucro extraordinário</td>
+                        <td>Lucro extraordinário</td>
+                        <td>Zero (lucro normal)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exemplo</strong></td>
+                        <td>Feira livre, commodities</td>
+                        <td>Sabesp, Correios</td>
+                        <td>Bancos, montadoras</td>
+                        <td>Restaurantes, salões de beleza</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 8: RESUMO EM TÓPICOS ===== -->
+    <section>
+        <div class="section-title">
+            <span class="icon">📝</span> Resumo Final para a Prova
+        </div>
+
+        <div class="highlight-box">
+            <strong>📋 Fórmulas essenciais</strong>
+            <p>CT = CF + CV<br>
+            CMe = CT / Q &nbsp;|&nbsp; CFMe = CF / Q &nbsp;|&nbsp; CVMe = CV / Q<br>
+            CMg = ΔCT / ΔQ<br>
+            RT = P × Q &nbsp;|&nbsp; RMe = P &nbsp;|&nbsp; RMg = ΔRT / ΔQ<br>
+            π = RT − CT<br>
+            Maximização: RMg = CMg</p>
+        </div>
+
+        <div class="highlight-box warning">
+            <strong>⚠️ Pontos de atenção</strong>
+            <ul style="margin-left: 1.2rem;">
+                <li>CFMe <strong>sempre</strong> decresce com Q</li>
+                <li>CMg cruza CMe e CVMe nos seus respectivos pontos mínimos</li>
+                <li>No LP não existe custo fixo</li>
+                <li>Curva de aprendizado ≠ economia de escala</li>
+                <li>Concorrência perfeita: lucro normal no LP (P = CMe = RMg)</li>
+                <li>Monopólio: RMg &lt; P (curva de demanda inclinada)</li>
+            </ul>
+        </div>
+
+        <p>Boa prova! 🚀</p>
+    </section>
+
+    <div class="footer">
+        Resumo criado por Nexus — Economia (Custos de Produção) — Prova 19/06/2026
+    </div>
+
+</div>
+
+</body>
+</html>
